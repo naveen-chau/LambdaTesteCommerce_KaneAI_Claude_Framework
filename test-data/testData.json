@@ -1,0 +1,21 @@
+{
+  "products": {
+    "macBook": "MacBook",
+    "canon": "Canon EOS 5D",
+    "iphone": "iPhone",
+    "htcTouch": "HTC Touch HD"
+  },
+  "invalid": {
+    "email": "not-registered@example.com",
+    "password": "WrongPassword123!",
+    "coupon": "INVALIDCODE"
+  },
+  "guest": {
+    "firstName": "Playwright",
+    "lastName": "Automation",
+    "address": "123 Test Street",
+    "city": "Test City",
+    "postcode": "110001",
+    "telephone": "9999999999"
+  }
+}

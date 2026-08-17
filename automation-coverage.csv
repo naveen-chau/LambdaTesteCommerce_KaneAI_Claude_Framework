@@ -1,0 +1,57 @@
+TestCaseId,Title,AutomationStatus,TestFile,Notes
+TC-78,Add a product to the compare list as a guest user,Implemented,tests/product/product-details.spec.js,UI automation implemented using Page Objects.
+TC-77,Add a product to the wishlist as a guest user,Implemented,tests/product/product-details.spec.js,UI automation implemented using Page Objects.
+TC-76,Verify quantity field rejects non-numeric and zero values,Implemented with test-data/browser prerequisite,tests/product/product-details.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-75,Add a product to the cart and verify confirmation and cart count,Implemented,tests/product/product-details.spec.js,UI automation implemented using Page Objects.
+TC-74,Verify product price updates when selecting a different product option,Implemented with test-data/browser prerequisite,tests/product/product-details.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-73,Attempt to apply an invalid coupon code at checkout,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-72,Remove an item from the shopping cart and verify totals,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-71,Update product quantity in the shopping cart and verify total,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-70,Verify mandatory field validation in guest checkout,Implemented with test-data/browser prerequisite,tests/,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-69,Complete a purchase as a guest user with valid details,Implemented with test-data/browser prerequisite,tests/,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-68,Verify 'Previous' button is disabled on the first page,Implemented,tests/product/pagination.spec.js,UI automation implemented using Page Objects.
+TC-67,Verify 'Next' button is disabled on the last page,Implemented,tests/product/pagination.spec.js,UI automation implemented using Page Objects.
+TC-66,Navigate directly to a specific page number,Implemented,tests/product/pagination.spec.js,UI automation implemented using Page Objects.
+TC-65,Navigate to the previous page of products using the 'Previous' button,Implemented,tests/product/pagination.spec.js,UI automation implemented using Page Objects.
+TC-64,Navigate to the next page of products using the 'Next' button,Implemented,tests/product/pagination.spec.js,UI automation implemented using Page Objects.
+TC-63,Cycle through all collection tabs and verify content updates correctly,Implemented,tests/home/collection-tabs.spec.js,UI automation implemented using Page Objects.
+TC-62,Switch to 'Best Seller' tab and verify product display changes,Implemented,tests/home/collection-tabs.spec.js,UI automation implemented using Page Objects.
+TC-61,Switch to 'Latest' tab and verify product display changes,Implemented,tests/home/collection-tabs.spec.js,UI automation implemented using Page Objects.
+TC-60,Verify 'Popular' tab is active by default on homepage load,Implemented,tests/home/collection-tabs.spec.js,UI automation implemented using Page Objects.
+TC-59,Complete the full registered user journey from registration to checkout,Implemented with test-data/browser prerequisite,tests/authentication/*.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-58,Attempt a password reset for an unregistered email address,Implemented,tests/authentication/*.spec.js,UI automation implemented using Page Objects.
+TC-57,Request a password reset for a registered email address,Implemented with test-data/browser prerequisite,tests/authentication/*.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-56,Sort product results by Name from A to Z,Implemented,tests/product/search.spec.js,UI automation implemented using Page Objects.
+TC-55,Sort product results by Price from Low to High,Implemented,tests/product/search.spec.js,UI automation implemented using Page Objects.
+TC-54,Navigate to a product category via the Mega Menu,Implemented,tests/product/search.spec.js,UI automation implemented using Page Objects.
+TC-53,Search for a non-existent product and verify no results message,Implemented,tests/product/search.spec.js,UI automation implemented using Page Objects.
+TC-52,Search for an existing product and verify relevant results,Implemented,tests/product/search.spec.js,UI automation implemented using Page Objects.
+TC-51,Confirm carousel auto-rotation pauses on mouse hover,Implemented,tests/home/banner.spec.js,UI automation implemented using Page Objects.
+TC-50,Verify clicking a banner slide navigates to the correct URL,Implemented,tests/home/banner.spec.js,UI automation implemented using Page Objects.
+TC-49,Jump to a specific slide using pagination dots,Implemented,tests/home/banner.spec.js,UI automation implemented using Page Objects.
+TC-48,Navigate banner carousel using previous and next controls,Implemented,tests/home/banner.spec.js,UI automation implemented using Page Objects.
+TC-47,Verify banner carousel automatically rotates through slides,Implemented,tests/home/banner.spec.js,UI automation implemented using Page Objects.
+TC-46,Verify mega menu functionality on desktop Edge,Implemented with test-data/browser prerequisite,tests/responsive/responsive.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-45,Verify checkout page renders correctly on tablet Chrome,Implemented with test-data/browser prerequisite,tests/responsive/responsive.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-44,Verify product search and add to cart flow on desktop Firefox,Implemented with test-data/browser prerequisite,tests/responsive/responsive.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-43,Verify homepage renders correctly on mobile Safari,Implemented with test-data/browser prerequisite,tests/responsive/responsive.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-42,Verify homepage renders correctly on desktop Chrome,Implemented,tests/responsive/responsive.spec.js,UI automation implemented using Page Objects.
+TC-41,Verify the last item in the breadcrumb trail is not a link,Implemented,tests/product/breadcrumbs.spec.js,UI automation implemented using Page Objects.
+TC-40,Return to the homepage by clicking the Home breadcrumb link,Implemented,tests/product/breadcrumbs.spec.js,UI automation implemented using Page Objects.
+TC-39,Verify breadcrumb trail on a product detail page,Implemented,tests/product/breadcrumbs.spec.js,UI automation implemented using Page Objects.
+TC-38,Navigate to a parent category using an intermediate breadcrumb link,Implemented,tests/product/breadcrumbs.spec.js,UI automation implemented using Page Objects.
+TC-37,Verify breadcrumb trail on a deep sub-category page,Implemented,tests/product/breadcrumbs.spec.js,UI automation implemented using Page Objects.
+TC-36,Remove a product from the wishlist and verify the list updates,Implemented with test-data/browser prerequisite,tests/wishlist/wishlist.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-35,Attempt to add the same product to the compare list twice,Implemented,tests/compare/compare.spec.js,UI automation implemented using Page Objects.
+TC-34,Compare attributes of two different products side by side,Implemented,tests/compare/compare.spec.js,UI automation implemented using Page Objects.
+TC-33,Add a product to the wishlist and verify it persists across session navigation,Implemented with test-data/browser prerequisite,tests/wishlist/wishlist.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-32,Verify cart contents persist after navigating away and returning,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-31,Remove one item from a multi-item cart and verify totals update,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-30,Apply an invalid coupon code and verify error message,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-29,Remove the only item from the cart and verify empty state,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-28,Update item quantity in cart and verify total recalculation,Implemented,tests/cart/cart.spec.js / tests/checkout/guest-checkout.spec.js,UI automation implemented using Page Objects.
+TC-27,Verify session is invalidated after logout,Implemented with test-data/browser prerequisite,tests/authentication/*.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-26,Fail login attempt with a valid email and incorrect password,Implemented,tests/authentication/*.spec.js,UI automation implemented using Page Objects.
+TC-25,Validate required fields during user registration,Implemented,tests/authentication/*.spec.js,UI automation implemented using Page Objects.
+TC-24,Prevent registration with an already registered email address,Implemented with test-data/browser prerequisite,tests/authentication/*.spec.js,"Requires configured credentials, email infrastructure, or dedicated browser project depending on scenario."
+TC-23,"Register a new user, log out, and log back in",Implemented,tests/authentication/*.spec.js,UI automation implemented using Page Objects.

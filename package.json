@@ -1,0 +1,23 @@
+{
+  "name": "lambdatest-ecommerce-playwright",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Playwright JavaScript POM framework for the LambdaTest ECommerce Playground.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:tablet": "playwright test --project=tablet-chromium",
+    "test:mobile": "playwright test --project=mobile-webkit",
+    "test:ci": "playwright test --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "dotenv": "^16.4.5"
+  }
+}
