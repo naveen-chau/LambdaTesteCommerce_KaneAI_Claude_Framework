@@ -7,7 +7,7 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 30, unit: 'MINUTES')
+        timeout(time: 20, unit: 'MINUTES')  //reduced timeout to 20 as we'll deal only with one browser chromium
     }
 
     stages {
@@ -31,7 +31,7 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                bat 'npx playwright test'
+                bat 'npx playwright test --project=chromium' //only run chromium project
             }
         }
     }
