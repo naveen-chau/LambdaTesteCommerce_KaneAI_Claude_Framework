@@ -1,3 +1,4 @@
+const { log } = require('node:console');
 const { test, expect } = require('../../utils/fixtures');
 
 async function openLaptops(page, homePage) {
@@ -11,17 +12,26 @@ test.describe('Product Pagination', () => {
     // Step 1: Open a category with multiple product pages.
     await openLaptops(page, homePage);
     // Step 2: Click Next and verify the page changes.
-    const firstPage = await page.locator('.product-layout .caption h4, .product-thumb h4').allTextContents();
-    await page.getByRole('link', { name: '>' }).last().click();
+    const productheading = await page.locator('.product-layout .caption h4, .product-thumb h4')
+    await productheading.first().waitFor()
+    const firstPage = await productheading.allTextContents();
+    console.log(firstPage);
+    const nextbutton = await page.getByRole('link', { name: '>' }).first()
+    await nextbutton.scrollIntoViewIfNeeded()
+    await nextbutton.click()
     await expect(page).toHaveURL(/page=2/);
     const secondPage = await page.locator('.product-layout .caption h4, .product-thumb h4').allTextContents();
+    console.log(secondPage);
+    
     expect(secondPage.join('|')).not.toBe(firstPage.join('|'));
   });
 
   test('TC-65 - Navigate to the previous page of products using the Previous button', async ({ page, homePage }) => {
     // Step 1: Move from page one to page two.
     await openLaptops(page, homePage);
-    await page.getByRole('link', { name: '>' }).last().click();
+      const nextbutton = await page.getByRole('link', { name: '>' }).first()
+    await nextbutton.scrollIntoViewIfNeeded()
+    await nextbutton.click()
     await expect(page).toHaveURL(/page=2/);
     // Step 2: Return to page one with Previous.
     await page.getByRole('link', { name: '<' }).last().click();
