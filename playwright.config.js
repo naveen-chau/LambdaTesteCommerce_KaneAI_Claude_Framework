@@ -15,6 +15,7 @@ module.exports = defineConfig({
     ? [['html', { open: 'never' }], ['list'], ['github']]
     : [['html', { open: 'never' }], ['list']],
   use: {
+    headless: true,
     baseURL: process.env.BASE_URL || 'https://ecommerce-playground.lambdatest.io',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
