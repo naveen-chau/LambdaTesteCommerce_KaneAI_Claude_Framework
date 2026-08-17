@@ -3,7 +3,7 @@ const { data } = require('../../utils/testData');
 const { addProductAndOpenCart } = require('../../utils/testFlows');
 
 test.describe('Shopping Cart', () => {
-  test.only('TC-28 - Update item quantity in cart and verify total recalculation', async ({ homePage, productPage, cartPage }) => {
+  test('TC-28 - Update item quantity in cart and verify total recalculation', async ({ homePage, productPage, cartPage }) => {
     // Step 1: Add a product and open the cart.
     await addProductAndOpenCart(homePage, productPage, data.products.macBook);
     // Step 2: Update quantity and verify the cart recalculates.
