@@ -2,12 +2,16 @@ pipeline {
     agent any
 
     tools {
-        nodejs 'node-lts'   // must match the name you gave in Manage Jenkins > Tools
+        nodejs 'node-lts'
     }
 
     options {
         timestamps()
-        timeout(time: 20, unit: 'MINUTES')  //reduced timeout to 20 as we'll deal only with one browser chromium
+        timeout(time: 20, unit: 'MINUTES')
+    }
+
+    parameters {
+        booleanParam(name: 'RUN_LAST_FAILED', defaultValue: false, description: 'Only re-run tests that failed in the previous build')
     }
 
     stages {
@@ -25,13 +29,18 @@ pipeline {
 
         stage('Install Playwright Browsers') {
             steps {
-                bat 'npx playwright install --with-deps'
+                bat 'npx playwright install --with-deps chromium'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'npx playwright test --project=chromium' //only run chromium project
+                script {
+                    def testCommand = params.RUN_LAST_FAILED
+                        ? 'npx playwright test --project=chromium --last-failed'
+                        : 'npx playwright test --project=chromium'
+                    bat testCommand
+                }
             }
         }
     }
