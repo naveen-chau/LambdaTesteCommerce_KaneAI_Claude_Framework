@@ -19,6 +19,7 @@ Live application: https://ecommerce-playground.lambdatest.io/
 - Playwright Test
 - Page Object Model
 - GitHub Actions (CI)
+- Jenkins (CI)
 - Git/GitHub
 
 ## Project Structure
@@ -41,6 +42,7 @@ utils/
   testFlows.js                shared multi-step flows (add-to-cart, add-to-compare)
   logger.js                   minimal pass/fail/duration logging
 .github/workflows/          GitHub Actions CI pipeline
+Jenkinsfile                 Jenkins declarative pipeline
 playwright.config.js        Playwright configuration
 automation-coverage.csv     Traceability from CSV test cases to automation
 ```
@@ -89,7 +91,43 @@ The Edge-specific CSV scenario (TC-46) remains an explicit `test.skip()` — Edg
 
 ## CI/CD
 
+This project runs on two separate CI pipelines, kept independent of each other:
+
+### GitHub Actions
+
 `.github/workflows/playwright.yml` runs on every push/PR to `main`: installs dependencies with `npm ci`, installs browsers, runs the Chromium suite (`npm run test:ci`), and uploads the HTML report plus failure traces/videos as build artifacts. `TEST_EMAIL`/`TEST_PASSWORD` are read from optional GitHub Actions secrets — if unset, credential-gated tests skip in CI exactly as they do locally, rather than failing.
+
+### Jenkins
+
+A self-hosted **Jenkins Pipeline** (declarative, defined as code in [`Jenkinsfile`](./Jenkinsfile)) runs independently of GitHub Actions, triggered automatically on every push to `master` via **Poll SCM**.
+
+**Pipeline stages:**
+
+1. **Checkout** — pulls the latest commit from GitHub using a scoped, read-only Personal Access Token stored as a Jenkins credential.
+2. **Install Dependencies** — `npm ci`, using the exact versions locked in `package-lock.json` for reproducible builds.
+3. **Install Playwright Browsers** — `npx playwright install --with-deps chromium`, scoped to Chromium for fast CI feedback.
+4. **Run Tests** — `npx playwright test --project=chromium`.
+5. **Publish Report** — the HTML test report is archived and made viewable directly from the Jenkins build page via the HTML Publisher plugin, regardless of pass/fail (`post { always { ... } }`).
+
+**Trigger:** Jenkins polls the repository every 5 minutes (`H/5 * * * *`) and only starts a build when a new commit is detected. A webhook was intentionally not used here, since this Jenkins instance runs locally and isn't reachable from the public internet — Poll SCM is the practical trade-off for a local CI setup.
+
+**Configuration notes:**
+
+- **NodeJS** is provisioned per-build via the Jenkins NodeJS plugin (`tools { nodejs 'node-lts' }`), so the build doesn't depend on a pre-installed Node version on the host.
+- **Headless mode** is explicitly set in `playwright.config.js` to ensure compatibility with the CI environment (no display server available).
+- **`forbidOnly: true`** is enabled in `playwright.config.js` as a safety guardrail — any stray `test.only()` left in the codebase will fail the CI build immediately rather than silently skipping the rest of the suite.
+
+**Current status & known issues:**
+
+The pipeline runs the full suite reliably (~13 minutes, Chromium only) and reports results honestly rather than masking failures. As of the latest run: **25 passed, 23 failed, 1 flaky**. The failures are tracked, reproducible (not CI flakiness), and fall into a few known categories:
+
+| Issue | Root cause | Status |
+|---|---|---|
+| Tooltip-dependent locators (`[data-toggle="tooltip"]`) timing out on Compare/Update/Remove buttons | Elements likely require a hover/JS init before becoming interactable in a fresh headless context | Planned refactor to role/data-testid-based locators |
+| Pagination tests landing on wrong page | Test read/interacted with the product grid before it finished rendering | **Fixed** — added explicit `waitFor({ state: 'visible' })` before reading page state |
+| Strict-mode violations (e.g. duplicate "Sort By" dropdowns) | Multiple matching elements on page; locator needs to be scoped more specifically | Open |
+
+This list is maintained deliberately — it reflects real, ongoing framework hardening rather than a fully "green" suite that hides underlying selector fragility.
 
 ## Authenticated Tests (storageState)
 
