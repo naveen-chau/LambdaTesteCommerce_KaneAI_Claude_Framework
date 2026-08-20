@@ -113,6 +113,9 @@ A self-hosted **Jenkins Pipeline** (declarative, defined as code in [`Jenkinsfil
 
 The Jenkins pipeline is triggered automatically when a new commit is detected on `master` through **Poll SCM**.
 
+Note: To open Jenkins in localhost 8090 use code in cmd with the path of jenkins.war
+java -jar "C:\Users\DELL\Downloads\jenkins.war" --httpPort=8090
+
 #### Jenkins Pipeline Stages
 
 1. **Checkout**
